@@ -53,7 +53,7 @@ Thanks to our main donators and sponsors:
 
 WHAT'S NEW IN THE RELEASES
 ==========================
-What's new in 4.3 releases
+# What's new in 4.3 releases
 - Raspberry Pi edition has now a special proxy to speed up the command line (4.3.1)
 - Generic LDAP support (no more only Microsoft AD compatible LDAP) (4.3.1)
 - New AD/LDAP sync algorithm to support larger AD (4.3.0)
@@ -61,7 +61,7 @@ What's new in 4.3 releases
   instead of the PIN code (4.3.0)
 - Yubico OTP support, including keys import using the log file in Traditional format (4.3.0)
 
-What's new in 4.2 releases
+# What's new in 4.2 releases
 - A new option -user-info is now available (4.2.4.1)
 - Tokens CSV import (4.2.4.1)
 - NT_KEY can be displayed for further handling by FreeRADIUS (4.2.4.1)
@@ -73,7 +73,7 @@ What's new in 4.2 releases
 - AD/LDAP is now fully supported (4.2.1)
 - MS-CHAP and MS-CHAPv2 authentication support
 
-What's new in 4.1 releases
+# What's new in 4.1 releases
 - Syslog support
 - Token resync doesn't need prefix PIN anymore
 - Specific parameters order in QRCode for Microsoft Authenticator support
@@ -86,7 +86,7 @@ What's new in 4.1 releases
 - Default Linux file mode is now set by default to 0666 to avoid access problem
 - Basic web GUI
 
-What's new in 4.0 releases
+# What's new in 4.0 releases
 - Full client/server support with local cache
 - CHAP authentication support
 - Emergency scratch passwords list
@@ -104,11 +104,11 @@ What's new in 4.0 releases
 - (Parts of the) comments have been reformatted and enhanced,
   but still some work to do...
 
-What's new in 3.9 releases
+# What's new in 3.9 releases
 - Support for account with multiple users
 - Some bug fixes
 
-What's new in 3.2 releases
+# What's new in 3.2 releases
 - Google Authenticator support. Special information to handle the base 32 seed.
 - Better MySQL backend integration (still in beta). Now it is possible to store
   all information in a MySQL backend instead of a flat file 
