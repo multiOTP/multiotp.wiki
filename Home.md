@@ -227,42 +227,45 @@ mOTP is a free implementation of strong tokens that asks a PIN to generate a
 code. This code depends of the time and the PIN typed by the user.
 
 The easiest tokens to use are TOTP, they are time based and well supported by
-a lot of implementations like Google Authenticator.  
+a lot of implementations like Google Authenticator.
 Provisioning will be done simply by flashing a QRcode.
 
-Software tokens with mOTP support
-- iPhone:    iOTP from PDTS (type iOTP in the Apple AppStore)
-- Android:   Mobile-OTP (http://motp.sf.net/Mobile-OTP.apk)
-- PalmOS:    Mobile-OTP (http://motp.sf.net/mobileotp_palm.zip)
-- Java J2ME (Nokia and other Java capable phones): MobileOTP
-            (http://motp.sf.net/MobileOTP.jad)
-- ...
+# Software tokens with mOTP (Mobile-OTP) support
+  - iPhone:    iOTP from PDTS (type iOTP in the Apple AppStore)
+  - Android:   Mobile-OTP (http://motp.sf.net/Mobile-OTP.apk)
+  - PalmOS:    Mobile-OTP (http://motp.sf.net/mobileotp_palm.zip)
+  - Java J2ME (Nokia and other Java capable phones): MobileOTP
+              (http://motp.sf.net/MobileOTP.jad)
+  - WinPhone:  Token2 (https://token2.com/?content=mobileapp)
   
-Software tokens with OATH compliant HOTP or TOTP support  
+# Software tokens with OATH compliant HOTP or TOTP support
   Check the various markets of your devices, for examples:
   - Google Authenticator (Android/iPhone/iPad/BlackBerry)
   - oathtoken for iPhone/iPad: http://code.google.com/p/oathtoken/
   - androidtoken for Android: http://code.google.com/p/androidtoken/
-  - ...
 
-Hardware tokens
-  Any tokens that are OATH certified  
-  - Feitian provides OATH compliant HOTP and TOTP tokens
-     (seed is provided in a standardized token definition PSKC xml file)
-    - OTP c100: OATH/HOTP, 6 digits
-    - OTP c200: OATH/TOTP, 6 digits, 60 seconds time interval
-     (seed is provided in a standardized token definition PSKC xml file)
-  - ZyXEL OTP provides HOTP OATH compliant tokens (v2 and old v1 tokens)
-    - ZyWALL OTPv2 (rebranded SafeNet/Aladdin eToken PASS) : OATH/HOTP, 6 digits
-      (seed is extracted from the importAlpine.dat downloaded file,
-       the seed is the sccKey attribute)
-    - ZyWALL OTPv1 (rebranded Authenex A-Key 3600): OATH/HOTP, 6 digits
-      (seed is extracted from the OTP_data01_upgrade.sql SQL file,
-       SEED field at the end of the file)
-  - Seamoon provides OATH compliant TOTP tokens
-    - Seamoon KingKey: OATH/TOTP, 6 digits, 60 seconds time interval
-      (seed is provided in a specific smd file)
-  - ...
+# Hardware tokens
+  - Any tokens that are OATH certified
+    - Feitian provides OATH compliant HOTP and TOTP tokens
+       (seed is provided in a standardized token definition PSKC xml file)
+      - OTP c100: OATH/HOTP, 6 digits
+      - OTP c200: OATH/TOTP, 6 digits, 60 seconds time interval
+        (seed is provided in a standardized token definition PSKC xml file)
+    - ZyXEL OTP provides HOTP OATH compliant tokens (v2 and old v1 tokens)
+      - ZyWALL OTPv2 (rebranded SafeNet/Aladdin eToken PASS) : OATH/HOTP, 6 digits
+        (seed is extracted from the importAlpine.dat downloaded file,
+         the seed is the sccKey attribute)
+      - ZyWALL OTPv1 (rebranded Authenex A-Key 3600): OATH/HOTP, 6 digits
+        (seed is extracted from the OTP_data01_upgrade.sql SQL file,
+         SEED field at the end of the file)
+    - Seamoon provides OATH compliant TOTP tokens
+      - Seamoon KingKey: OATH/TOTP, 6 digits, 60 seconds time interval
+        (seed is provided in a specific smd file)
+  - YubiKeys from Yubico (both in Yubico OTP or in OATH-HOTP format)
+    - YubiKey standard
+    - YubiKey Nano
+    - YubiKey Neo
+    - YubiKey Neo-N
 
 If you want to use software tokens with Apps like Google Authenticator, you can
 create a QRcode provisioning in two EASY steps with the command line tool:
