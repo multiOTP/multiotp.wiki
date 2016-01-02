@@ -271,3 +271,6 @@ If you want to use software tokens with Apps like Google Authenticator, you can
 create a QRcode provisioning in two EASY steps with the command line tool:
  - create the token for the user: multiotp -fastcreate my_user
  - generate the provisioning QRcode: multiotp -qrcode my_user my_qrcode.png
+
+
+multiOTP open source is used with Credential Providers like [MultiotpCPV2RDP](https://github.com/arcadejust/MultiotpCPV2RDP) or [MultiOneTimePassword-CredentialProvider](https://github.com/LastSquirrelIT/MultiOneTimePassword-CredentialProvider)
