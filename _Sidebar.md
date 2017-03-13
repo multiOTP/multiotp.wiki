@@ -7,3 +7,4 @@ Interesting applications:
 * [PPTP over FreeRadius with mOTP (multiotp) Authentication](http://just.draytek.com/index.php?option=com_k2&view=item&id=5468&Itemid=293&lang=en)
 * [Doble Factor de Autenticación – Cisco VPN SSL con MultiOTP y Freeradius](https://capa3.es/doble-factor-de-autenticacion-cisco-vpn-ssl-con-multiotp-y-freeradius.html)
 * [Configuration 2FA (one time password) for Cisco ASA SSL and IPsec VPN (multiOTP)](https://www.youtube.com/watch?v=qyuDvuAMR2s)
+* [Одноразовый пароль (OTP) при авторизации пользователя на Windows Server 2012](https://www.youtube.com/watch?v=V4heLfOgXj8)
