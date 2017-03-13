@@ -8,3 +8,4 @@ Interesting applications:
 * [Doble Factor de Autenticación – Cisco VPN SSL con MultiOTP y Freeradius](https://capa3.es/doble-factor-de-autenticacion-cisco-vpn-ssl-con-multiotp-y-freeradius.html)
 * [Configuration 2FA (one time password) for Cisco ASA SSL and IPsec VPN (multiOTP)](https://www.youtube.com/watch?v=qyuDvuAMR2s)
 * [Одноразовый пароль (OTP) при авторизации пользователя на Windows Server 2012](https://www.youtube.com/watch?v=V4heLfOgXj8)
+* [Привязка дополнительных одноразовых паролей к окну входа Windows](https://habrahabr.ru/post/276865/)
