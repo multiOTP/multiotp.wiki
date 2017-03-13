@@ -5,4 +5,4 @@ Interesting applications:
 * [Roman Gallauner multiOTP tips & tricks](http://roman.gallauner.at/?tag=multiotp)
 * [Setting up open-source multi-factor authentication for Amazon WorkSpaces](https://lxndryng.com/open-source-multi-factor-mfa-for-amazon-aws-workspaces.html)
 * [PPTP over FreeRadius with mOTP (multiotp) Authentication](http://just.draytek.com/index.php?option=com_k2&view=item&id=5468&Itemid=293&lang=en)
-* (Doble Factor de Autenticación – Cisco VPN SSL con MultiOTP y Freeradius)[https://capa3.es/doble-factor-de-autenticacion-cisco-vpn-ssl-con-multiotp-y-freeradius.html]
+* [Doble Factor de Autenticación – Cisco VPN SSL con MultiOTP y Freeradius](https://capa3.es/doble-factor-de-autenticacion-cisco-vpn-ssl-con-multiotp-y-freeradius.html)
