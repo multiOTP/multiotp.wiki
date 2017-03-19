@@ -12,4 +12,5 @@ Interesting applications:
 * [Привязка дополнительных одноразовых паролей к окну входа Windows](https://habrahabr.ru/post/276865/)
 * [Time-based one-time passwords with multiOTP on Debian Wheezy](https://www.gambitgroup.fi/the-lab/totp-with-multiotp/)
 * [Two-factor authentication for Terminal Servers](http://servilon.com/two-factor-authentication/)
+* [Двухфакторная аутентификация для терминальных серверов](http://servilon.ru/dvuhfaktornaya-autentifikaciya-otp/)
 * [ownCloud One Time Password Backend](https://apps.owncloud.com/content/show.php?content=159196)
