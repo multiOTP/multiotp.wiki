@@ -10,3 +10,4 @@ Interesting applications:
 * [Одноразовый пароль (OTP) при авторизации пользователя на Windows Server 2012](https://www.youtube.com/watch?v=V4heLfOgXj8)
 * [Привязка дополнительных одноразовых паролей к окну входа Windows](https://habrahabr.ru/post/276865/)
 * [Time-based one-time passwords with multiOTP on Debian Wheezy](https://www.gambitgroup.fi/the-lab/totp-with-multiotp/)
+* [Go to 2FA (Двухфакторная аутентификация для ASA SSL VPN)](http://habrahabr.net/thread/507)
