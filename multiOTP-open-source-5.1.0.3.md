@@ -3,10 +3,10 @@ multiOTP open source
 multiOTP open source is a GNU LGPL implementation of a strong two-factor authentication PHP class  
 multiOTP open source is OATH certified for HOTP/TOTP
 
-(c) 2010-2017 SysCo systemes de communication sa  
+(c) 2010-2018 SysCo systemes de communication sa  
 http://www.multiOTP.net/
 
-Current build: 5.0.5.4 (2017-10-02)
+Current build: 5.1.0.3 (2018-02-19)
 
 Binary download: https://download.multiotp.net/
 
@@ -134,7 +134,7 @@ config and backend folders defined to be located in /etc/multiotp/
 
 If you are currently using the multiOTP open source Virtual Appliance, you can upgrade
 the multiOTP version by copying the extracted content of the folder and subfolders from
-raspberry/boot-part/multiotp-tree/usr/local/bin/multiotp to /usr/local/bin/multiotp
+raspberry/boot-part/multiotp-tree/usr/local/bin/multiotp to /usr/local/bin/multiotp  
 An update through the web interface should be available in the future
 
 If you are currently using the multiOTP open source linux files, you can
@@ -152,6 +152,11 @@ subfolders from windows to your current multiOTP folder
 WHAT'S NEW IN THE RELEASES
 ==========================
 # What's new in 5.0 releases
+- Expired AD/LDAP password support (5.0.6.2)
+- multiOTP Credential Provider (for Windows) improvements
+ (user@domain.name UPN support, default domain name supported and displayed, SMS request link)
+- Better FreeRADIUS 3.x documentation
+- New QRCode provisioning format for mOTP (compatible with OTP Authenticator) (5.0.5.2)
 - Important, under Linux, the config, devices, groups, tokens and users folders are now always
   located in /etc/multiotp/. Please be sure to make the move when you are upgrading (5.0.4.6)
 - PostgreSQL support, based on source code provided by Frank van der Aa (5.0.4.5)
@@ -257,10 +262,22 @@ WHAT'S NEW IN THE RELEASES
 CHANGE LOG OF RELEASED VERSIONS
 ===============================
 ```
+2018-02-19 5.1.0.3 SysCo/al Expired AD/LDAP password support
+                            multiOTP Credential Provider (for Windows) improvements
+                             (user@domain.name UPN support, default domain name supported and displayed, SMS request link)
+                            "force_no_prefix_pin" option for devices (for example if the device is a
+                             computer with multiOTP credential Provider and AD/LDAP synced password)
+                            Better unicode handling, multibyte fonctions used when needed (mb_strtolower(), ...)
+2017-11-04 5.0.5.6 SysCo/al Better FreeRADIUS 3.x documentation
+                            New radius tag prefix configuration option
+                            New multiple groups device option
+                            Some notice corrections (if the array element doesn't exist)
+                            A user cannot be created with a leading backslash (fixed in FastCreateUser and CreateUserFromToken)
 2017-09-29 5.0.5.2 SysCo/al The proposed mOTP generator for Android/iOS is now OTP Authenticator
                             New QRCode provisioning format for mOTP (compatible with OTP Authenticator)
 2017-09-08 5.0.5.0 SysCo/al NirSoft nircmd.exe tool removed from the distribution (false virus detection)
                             Multiple URLs separator for client/server config is still ";", but [space] and "," are accepted
+                            New developer mode for some specific detailed logs during development process only
 2017-07-07 5.0.4.9 SysCo/al New methods: SetLdapTlsReqcert, GetLdapTlsReqcert, SetLdapTlsCipherSuite, GetLdapTlsCipherSuite
                              to change config parameters, instead of hard coded parameters (for SSL/TLS LDAP connection)
                             Fixed too much detailed information in the log when trying
@@ -674,13 +691,13 @@ if (false !== strpos(getcwd(), '/')) {
 $multiotp->SetLinuxFileMode('0666');
 ```
 
-The multiotp.exe is created using the free Enigma Virtual Box 7.70.
-It includes a whole PHP distribution and all the necessary multiOTP files.
-Enigma Virtual Box download : http://enigmaprotector.com/en/downloads.html
+The multiotp.exe is created using the free Enigma Virtual Box 8.00.
+It includes a whole PHP distribution and all the necessary multiOTP files.  
+Enigma Virtual Box download : http://enigmaprotector.com/en/downloads.html  
 PHP download : http://php.net/downloads.php
 
 The source files of the Credential provider are available on GitHub and needs
-the free Visual Studio Community to be compiled.
+the free Visual Studio Community to be compiled.  
 Source files : https://github.com/multiOTP/multiOTPCredentialProvider  
 Visual Studio Community : https://www.visualstudio.com/vs/community/
 
@@ -756,6 +773,7 @@ a lot of implementations like Google Authenticator.
 Provisioning will be done simply by flashing a QRcode.
 
 # Software tokens with mOTP (Mobile-OTP) support
+  - Swiss SafeLab OTP authenticator (iOS and Android)
   - iPhone:    iOTP from PDTS (type iOTP in the Apple AppStore)
   - Android:   Mobile-OTP (http://motp.sf.net/Mobile-OTP.apk)
   - PalmOS:    Mobile-OTP (http://motp.sf.net/mobileotp_palm.zip)
@@ -999,7 +1017,7 @@ now be displayed (like with the same option used with ntlm_auth).
 ```
     #  
     # Handle multiOTP (http://www.multiotp.net/) authorization policy.  
-    # This must be add just before the last "}"  
+    # This must be added just before the last "}"  
     multiotp.authorize {  
         if (!control:Auth-Type) {  
             update control {  
@@ -1086,21 +1104,38 @@ ntlm_auth = "/path/to/multiotp.php %{User-Name} %{User-Password}
 -ms-chap2-response=%{MS-CHAP2-Response}"
 ```
 
-3) Edit 'raddb/policy.conf' and add the following to override the authorize method of the exec module:
+3) Edit 'raddb/policy.conf' and add the following to override the authorize method of the exec module: (or add a new multiotp file in the policy.d folder)
 policy {
 ```
     # Change to a specific prefix if you want to deal with normal PAP authentication as well as OTP
     # e.g. "multiotp_prefix = 'otp:'"
     multiotp_prefix = ''
     multiotp.authorize {
-       # This test is for decimal OTP code only, otherwise you will have to change it
-       # Try for example this simple test: if (!control:Auth-Type) {
-        if (control:Auth-Type == 'MS-CHAP') {
-              update control {
-                      Auth-Type := multiotpmschap
-              }
+        # This test force multiOTP for any MS-CHAP(v2) attempt
+        if (control:Auth-Type == MS-CHAP) {
+            update control {
+                Auth-Type := multiotpmschap
+            }
         }
-        elsif (!control:Auth-Type && User-Password =~ /^${policy.multiotp_prefix}([0-9]{10})$/) {
+        # This test force multiOTP for any MS-CHAP(v2) attempt
+        elsif (control:Auth-Type == mschap) {
+            update control {
+                Auth-Type := multiotpmschap
+            }
+        }
+        # This test force multiOTP for any CHAP attempt
+        elsif (control:Auth-Type == chap) {
+            update control {
+                Auth-Type := multiotp
+            }
+        }
+        # This test is for decimal OTP code only, otherwise you will have to change it
+        #  elsif (!control:Auth-Type && User-Password =~ /^${policy.multiotp_prefix}([0-9]{10})$/) {
+        #
+        # Use this simple test for non decimal only OTP code: elsif (!control:Auth-Type) {
+        #
+        # This test force multiOTP for any other attempt like PAP
+        elsif (!control:Auth-Type) {
             update control {
                 Auth-Type := multiotp
             }
@@ -1439,7 +1474,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
     This product contains software provided by Jeff Mott
     https://code.google.com/p/crypto-js/
 
-    Enigma Virtual Box 7.70 (freeware)
+    Enigma Virtual Box 8.00 (freeware)
     http://enigmaprotector.com/en/downloads.html
     
     FreeRADIUS/WinRADIUS 2.2.6 for Windows (GPLv2)
@@ -1466,7 +1501,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
     NuSphere Corporation
     http://sourceforge.net/projects/nusoap/
 
-    PHP 7.1.5 (PHP License v3.01)
+    PHP 7.1.14 (PHP License v3.01)
     Voluntary contributions made by many individuals on behalf of the PHP Group.    
     http://www.php.net/
     
@@ -1520,7 +1555,7 @@ MULTIOTP COMMAND LINE TOOL
 ==========================
 
 ``` 
-multiOTP 5.0.5.4 (2017-10-02)
+multiOTP 5.1.0.3 (2018-02-19)
 (c) 2010-2017 SysCo systemes de communication sa
 http://www.multiOTP.net   (you can try the [Donate] button ;-)
 
@@ -1922,29 +1957,36 @@ Check the readme file for more information
 
 
 Some of other products and services based on multiOTP:
- multiOTP Credential Provider (http://download.multiotp.net/)
+ multiOTP Credential Provider (https://download.multiotp.net/)
   Open-source Credential Provider for Windows Logon, based on MultiotpCPV2RDP
  MultiotpCPV2RDP (https://github.com/arcadejust/MultiotpCPV2RDP)
   Open-source Credential Provider for Windows Logon, by arcadejust
  mOTP-CP (https://goo.gl/Y8g4ON)
   Open-source Credential Provider for Windows Logon, by Last Squirrel IT
- ownCloud OTP (http://goo.gl/mKjt43)
+ ownCloud OTP (https://goo.gl/mKjt43)
   Open-source One Time Password app for ownCloud (http://owncloud.org)
  UserCredential (https://github.com/cymapgt/UserCredential)
   Open-source authentication PHP library by Cyril Ogana
- multiOTP Pro 501V (http://www.multiOTP.com)
+ multiOTP Pro 501V (https://www.multiOTP.com)
   Pro version virtual appliance, with full web GUI, 1 free user licence
- multiOTP Pro 420B (http://www.multiOTP.com)
+ multiOTP Pro 420B (https://www.multiOTP.com)
   Pro version tiny hardware device (BeagleBone Black), with full web GUI
- multiOTP Enterprise (http://firmware.multiotp.com/enterprise/)
+ multiOTP Enterprise (http:s//firmware.multiotp.com/enterprise/)
   Enterprise version virtual appliance, with HA master-slave support,
    also available as a Raspberry Pi image file
- secuPASS.net (http://www.secuPASS.net)
+ secuPASS.net (https://www.secuPASS.net)
   simple SMS trusting service for free WLAN Hotspot
 
 Don't hesitate to send us an email if your product uses our multiOTP library.
 
-Visit http://forum.multiotp.net/ for additional support
+Visit https://forum.multiotp.net/ for additional support
 
 
+``` 
+ 
+``` 
+Hash verification for multiotp_5.1.0.3.zip 
+SHA256:0bba5cdea1d6319152600908969febd962d4968ce9e140bfd9f372d9e8afa74a 
+SHA1:f62940e752b534450e32fd01cc19e9d0b27838c8 
+MD5:50c453a9ae2827ff0777d7d79747f39e 
 ``` 
