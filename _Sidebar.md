@@ -1,4 +1,5 @@
 Interesting applications:
+* [Video tutorial for the multiOTP Credential Provider](https://youtu.be/-Ky5G-wJ5bQ)
 * [Aws workspaces with multi factor authentication](https://www.cloudar.be/awsblog/setup-aws-workspaces-with-multi-factor-authentication-mfa/)
 * [Remote Desktop Web Access (RDWeb) with multiOTP](http://roman.gallauner.at/?p=886)
 * [multiOTP Authentication Provider for ADFS 3.0](http://roman.gallauner.at/?p=880)
