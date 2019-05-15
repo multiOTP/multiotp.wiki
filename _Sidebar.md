@@ -16,3 +16,4 @@ Interesting applications:
 * [Two-factor authentication for Terminal Servers](http://servilon.com/two-factor-authentication/)
 * [Двухфакторная аутентификация для терминальных серверов](http://servilon.ru/dvuhfaktornaya-autentifikaciya-otp/)
 * [ownCloud One Time Password Backend](https://apps.owncloud.com/content/show.php?content=159196)
+* [基于multiOTP的Windows登录2FA方案](https://www.opscaff.com/2019/04/30/%E5%9F%BA%E4%BA%8Emultiotp%E7%9A%84windows%E7%99%BB%E5%BD%952fa%E6%96%B9%E6%A1%88/)
