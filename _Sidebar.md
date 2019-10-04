@@ -1,5 +1,6 @@
 Interesting applications:
 * [Video tutorial for the multiOTP Credential Provider](https://youtu.be/-Ky5G-wJ5bQ)
+* [Turn off network level access (NLA) for Remote Desktop Connections (which ask two times username and password)](http://docs.notakey.com/winlogin/#how-can-i-turn-off-network-level-access-for-remote-desktop-connections)
 * [Aws workspaces with multi factor authentication](https://www.cloudar.be/awsblog/setup-aws-workspaces-with-multi-factor-authentication-mfa/)
 * [Remote Desktop Web Access (RDWeb) with multiOTP](http://roman.gallauner.at/?p=886)
 * [How to create a Custom Authentication Provider for Active Directory Federation Services on Windows Server 2012 R2](https://blogs.technet.microsoft.com/cloudpfe/2014/02/01/how-to-create-a-custom-authentication-provider-for-active-directory-federation-services-on-windows-server-2012-r2-part-1/)
