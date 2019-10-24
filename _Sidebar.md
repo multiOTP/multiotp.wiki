@@ -1,4 +1,5 @@
 Interesting applications:
+* [Deploy Remote Access to Windows 2012/2016 with OTP Authentication](https://docs.microsoft.com/en-us/windows-server/remote/remote-access/ras/otp/deploy-ra-otp)
 * [Video tutorial for the multiOTP Credential Provider](https://youtu.be/-Ky5G-wJ5bQ)
 * [Turn off network level access (NLA) for Remote Desktop Connections (which ask two times username and password)](http://docs.notakey.com/winlogin/#how-can-i-turn-off-network-level-access-for-remote-desktop-connections)
 * [Aws workspaces with multi factor authentication](https://www.cloudar.be/awsblog/setup-aws-workspaces-with-multi-factor-authentication-mfa/)
