@@ -3,10 +3,10 @@ multiOTP open source
 multiOTP open source is a GNU LGPL implementation of a strong two-factor authentication PHP class  
 multiOTP open source is OATH certified for HOTP/TOTP
 
-(c) 2010-2019 SysCo systemes de communication sa  
-http://www.multiOTP.net/
+(c) 2010-2021 SysCo systemes de communication sa  
+https://www.multiotp.net/
 
-Current build: 5.6.1.5 (2019-10-23)
+Current build: 5.8.2.1 (2021-04-08)
 
 Binary download: https://download.multiotp.net/ (including virtual appliance image)
 
@@ -27,13 +27,13 @@ that is interested about security issues, it's a fully open source solution!
 
 This package is the result of a *bunch* of work. If you are happy using this
 package, [Donation] are always welcome to support this project.
-Please check http://www.multiOTP.net/ and you will find the magic button ;-)
+Please check https://www.multiotp.net/ and you will find the magic button ;-)
 
 If you need some specific features in the open source edition of multiOTP,
 please contact us in order to discuss about a sponsorship in order to
 prioritize your needs.
 
-You can also have a look on on http://www.multiotp.com for multiOTP Pro and
+You can also have a look on on https://www.multiOTP.com for multiOTP Pro and
 multiOTP Enterprise, which are commercial editions of ready to use virtual
 appliances including more features like:
  - Full Web GUI interface
@@ -120,14 +120,12 @@ SKB Kontur (RU)
 
 WISHLIST FOR FUTURE RELEASES
 ============================
-- RADIUS challenge/response support
+- Email account recovery
 - Multiple hardware tokens support for one account
-- Generic web based SMS provider support
+- VueJS frontend
 - Radius gateway support
 - YubiCloud support
 - FIDO support (SOAP service)
-- Bootstrap/VueJS frontend
-- SMS-revolution SMS provider support
 - Doxygen documentation format
 - Users CSV import
   (username;pin;prefix_pin_needed;email;sms;serial_number;manufacturer;algorithm;seed;digits;interval_or_event)
@@ -160,7 +158,19 @@ subfolders from windows to your current multiOTP folder
 
 WHAT'S NEW IN THE RELEASES
 ==========================
+# What's new in 5.8 releases
+- eDirectory LDAP server support
+- Enhanced Web GUI accounts list (green=AD/LDAP synced, orange = delayed, red=locked)
+- New sync-delete-retention-days= option in order to purge inexistent AD/LDAP users
+- Enhanced windows command line scripts (automatic administrator level)
+- Debian Buster 10.5 support (PHP 7.3, FreeRADIUS 3.0.17)
+- Raspberry Pi 4B support
+- Database optimization, TEXT fields instead of varchar(255)
+- Better mysqli support for alternate connection port
+- Better unicode handling
+
 # What's new in 5.6 releases
+- Generic web based SMS provider support
 - Better PHP 7.3 support
 
 # What's new in 5.5 releases
@@ -302,7 +312,34 @@ WHAT'S NEW IN THE RELEASES
 CHANGE LOG OF RELEASED VERSIONS
 ===============================
 ```
+2021-04-08 5.8.2.1 ENH: eDirectory LDAP server support
+2021-03-25 5.8.1.9 FIX: Cookie privacy (httponly and secure) backported to previous virtual appliances
+                   ENH: Cookie privacy (httponly and secure) are now handled in the application directly
+                   ENH: Weak SSL ciphers disabled
+                   ENH: Better Docker support
+                   ENH: Better log handling
+2021-03-21 5.8.1.2 ENH: Test (1 == GetUserPrefixPin()) replaced by IsUserPrefixPin()
+2021-03-14 5.8.1.1 FIX: In some cases, the HOTP/TOTP was not well computed
+2021-03-21 5.8.1.2 FIX: Dockerfile corrected, apt-offline removed
+                   ENH: Enhanced log file handling
+2021-03-14 5.8.1.1 FIX: In some cases, the HOTP/TOTP was not well computed
+2021-02-12 5.8.1.0 ENH: Enhanced Web GUI accounts list (green=AD/LDAP synced, orange = delayed, red=locked)
+2020-12-11 5.8.0.7 ENH: -sync-delete-retention-days= option is set by default to 30 days
+2020-12-11 5.8.0.6 ENH: VM version 010 support  (Debian Buster 10.5, PHP 7.3, FreeRADIUS 3.0.17)
+                   ENH: MySQL optimization
+                   ENH: Enhanced windows command line scripts (automatic administrator level)
+2020-09-20 5.8.0.2 ENH: New -sync-delete-retention-days= option in order to purge inexistent AD/LDAP users
+                        (SetSyncDeleteRetentionDays and GetSyncDeleteRetentionDays method)
+2020-08-31 5.8.0.0 FIX: Too many ReadConfigData loop during initialization
+                   FIX: Better unicode handling, multibyte fonctions also for mb_substr()
+                   FIX: A device file was searched with the name of the FreeRADIUS Client-Shortname
+                   ENH: Raspberry Pi 4B support
+                   ENH: New unified distribution
+                   ENH: Debian Buster 10.5 support
+                   ENH: Enhanced PHP 7.3 support
+                   ENH: Better mysqli support for alternate connection port
 2019-10-23 5.6.1.5 FIX: Separated configuration/statistics storage handling
+                   ENH: Generic web based SMS provider support
 2019-10-22 5.6.1.3 ENH: Better PHP 7.3 support
                    ENH: Base32 encoder/decoder new implementation
                    ENH: During WriteConfigData, loop on the current values, and check with the old values
@@ -848,7 +885,7 @@ It works with Windows 7/8/8.1/10/2012(R2)/2016 in both 32 and 64 bits.
 The Credential Provider does not need any RADIUS connection! It uses instead a
 local version of multiOTP which can be configured as a client of a
 centralized server (with caching support).
-(http://download.multiotp.net/credential-provider/)
+(https://download.multiOTP.net/credential-provider/)
 
 LSE Experts provides a commercial Radius Credential Provider which can talk
 directly with a radius server.
@@ -1037,7 +1074,7 @@ now be displayed (like with the same option used with ntlm_auth).
 
 1) Create a new module file called "multiotp" in etc/raddb/modules/ containing:  
 ```
-    # Exec module instance for multiOTP (http://www.multiotp.net/).  
+    # Exec module instance for multiOTP (https://www.multiotp.net/).  
     # for Linux  : replace '/path/to/multiotp' with the actual path to the multiotp.php file, including the full file name.
     # for Windows: replace '/path/to' with the actual path to the multiotp.exe file (also with /), including the fulle file name.
     exec multiotp {  
@@ -1053,7 +1090,7 @@ now be displayed (like with the same option used with ntlm_auth).
     a) Add the multiOTP handling  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) authentication.  
+    # Handle multiOTP (https://www.multiotp.net/) authentication.  
     # This must be added BEFORE the first "pap" entry found in the file.  
     multiotp  
 ```
@@ -1061,7 +1098,7 @@ now be displayed (like with the same option used with ntlm_auth).
     b) Add the multiOTP authentication handling  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) authentication.  
+    # Handle multiOTP (https://www.multiotp.net/) authentication.  
     # This must be added BEFORE the first "Auth-Type PAP" entry found in the file.  
     Auth-Type multiotp {  
         multiotp  
@@ -1083,7 +1120,7 @@ now be displayed (like with the same option used with ntlm_auth).
     a) Add the multiOTP handling  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) authentication.  
+    # Handle multiOTP (https://www.multiotp.net/) authentication.  
     # This must be added BEFORE the first "pap" entry found in the file.  
     multiotp  
 ```
@@ -1091,7 +1128,7 @@ now be displayed (like with the same option used with ntlm_auth).
     b) Add the multiOTP authentication handling  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) authentication.  
+    # Handle multiOTP (https://www.multiotp.net/) authentication.  
     # This must be added BEFORE the first "Auth-Type PAP" entry found in the file.  
     Auth-Type multiotp {  
         multiotp  
@@ -1112,7 +1149,7 @@ now be displayed (like with the same option used with ntlm_auth).
    Add the multiOTP authorization policy  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) authorization policy.  
+    # Handle multiOTP (https://www.multiotp.net/) authorization policy.  
     # This must be added just before the last "}"  
     multiotp.authorize {  
         if (!control:Auth-Type) {  
@@ -1131,7 +1168,7 @@ now be displayed (like with the same option used with ntlm_auth).
    Add the clients IP, mask and secret that you want to authorize.  
 ```
     #  
-    # Handle multiOTP (http://www.multiotp.net/) for some clients.  
+    # Handle multiOTP (https://www.multiotp.net/) for some clients.  
     client 0.0.0.0 {  
         netmask = 0  
         secret = multiotpsecret  
@@ -1442,7 +1479,7 @@ HOW TO INSTALL A LOCAL ONLY STRONG AUTHENTICATION ON A WINDOWS MACHINE ?
 ========================================================================
 1) Install multiOTPCredentialProvider, which contains also multiOTP inside.
    It works with Windows 7/8/8.1/10/2012(R2)/2016 in both 32 and 64 bits.
-   (http://download.multiotp.net/credential-provider/)
+   (https://download.multiOTP.net/credential-provider/)
 2) During the installation, specify the folder on the client where the
    multiotp.exe file and folders must be installed and configured.
 3) In the wizard, leave the URL of the multiOTP server(s) empty.
@@ -1459,7 +1496,7 @@ FOR STRONG AUTHENTICATION ON WINDOWS DESKTOPS OR RDP ?
 1) Install a client/server multiOTP environment like explained above.
 2) On each client, install multiOTPCredentialProvider .
    It works with Windows 7/8/8.1/10/2012(R2)/2016 in both 32 and 64 bits.
-   (http://download.multiotp.net/credential-provider/)
+   (https://download.multiOTP.net/credential-provider/)
 3) During the installation, specify the folder on the client where the
    multiotp.exe file and folders must be installed and configured.
 4) In the wizard, type the URL of the multiOTP server(s).
@@ -1473,7 +1510,7 @@ FOR STRONG AUTHENTICATION ON WINDOWS DESKTOPS OR RDP ?
 HOW TO BUILD A RASPBERRY PI STRONG AUTHENTICATION SERVER ?
 ==========================================================
 0) If you want to download a multiOTP Raspberry Pi image ready to use, follow this URL:  
-   http://download.multiotp.net/raspberry/
+   https://download.multiOTP.net/raspberry/
    
 ```
    Nano-computer name: multiotp
@@ -1487,10 +1524,10 @@ HOW TO BUILD A RASPBERRY PI STRONG AUTHENTICATION SERVER ?
    
 1) If you want to use a battery backed up Real Time Clock, install it now in your
    Raspberry Pi, the drivers for these models are included in the package:
-   - http://afterthoughtsoftware.com/products/rasclock
+   - https://afterthoughtsoftware.com/products/rasclock
    - http://www.cjemicros.co.uk/micros/products/rpirtc.shtml
-   - http://www.robotshop.com/ca/en/mini-real-time-clock-rtc-module.html
-   - http://nicegear.co.nz/raspberry-pi/high-precision-real-time-clock-for-raspberry-pi/
+   - https://www.robotshop.com/ca/en/elecrow-ds3231-high-precision-rtc-clock-module-raspberry-pi-b.html
+   - https://learningdevelopments.co.nz/products/rtc-clock-module-for-raspberry-pi
    
 2) Download the last image of Raspbian to be flashed  
    http://downloads.raspberrypi.org/raspbian_latest (currently 2017-09-07-raspbian-stretch.zip)
@@ -1548,17 +1585,13 @@ You can define a custom cipher suite with the ldaptls_cipher_suite option.
 
 COMPATIBLE CLIENTS APPLICATIONS AND DEVICES
 ===========================================
-Open source multiOTPCredentialProvider, based on MultiotpCPV2RDP and mOTP-CP
+Open source multiOTPCredentialProvider, based on MultiotpCPV2RDP and mOTP-CP.
 If you want to have strong authentication on Windows logon, have a look at the
 open source multiOTPCredentialProvider.  
-It works with Windows 7/8/8.1/10/2012(R2)/2016 in both 32 and 64 bits.  
+It works with Windows 7/8/8.1/10/2012(R2)/2016/2019 in both 32 and 64 bits.  
 The Credential Provider is using directly a local version of multiOTP which
 can be configured as a client of a centralized multiOTP server (with caching support)
 (https://github.com/multiOTP/multiOTPCredentialProvider)
-
-LSE Experts is providing a commercial Radius Credential Provider which can talk
-directly with any radius server to check the token. multiOTP will work with it.
-(http://www.lsexperts.de)
 
 Any firewall can connect with the Radius protocol to a multiOTP radius server.
 On advanced firewalls like the ZyXEL ZyWALL USG series, you can do some advanced
@@ -1581,11 +1614,11 @@ EXTERNAL PACKAGES AND SOFTWARE USED
 
     FreeRADIUS / WinRADIUS for Windows (GPLv2)
     This product contains software provided by FreeRADIUS team and its contributors.
-    http://freeradius.org/ - http://winradius.eu/
+    https://freeradius.org/ - http://www.winradius.eu/
 
     md5 JavaScript 2010 algorithm (BSD)
     Joseph Myers, Paul Johnston, Greg Holt, Will Bond
-    http://www.myersdaily.org/joseph/javascript/md5-text.html
+    https://www.myersdaily.org/joseph/javascript/md5-text.html
 
     multiOTPCredentialProvider, based on MultiotpCPV2RDP (Apache License)
     Credential Provider (32 and 64 bits) supporting Windows 7/8/8.1/10/2012(R2)/2016
@@ -1594,10 +1627,10 @@ EXTERNAL PACKAGES AND SOFTWARE USED
 
     Nginx (BSD)
     This product contains software provided by Nginx, Inc. and its contributors.
-    http://nginx.org/
+    https://nginx.org/
     
     nssm service helper (public domain)
-    http://nssm.cc/
+    https://nssm.cc/
 
     NuSOAP - PHP Web Services Toolkit (LGPLv2.1)
     NuSphere Corporation
@@ -1605,7 +1638,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
 
     PHP (PHP License)
     Voluntary contributions made by many individuals on behalf of the PHP Group.    
-    http://www.php.net/
+    https://www.php.net/
     
     phpseclib (MIT License)
     MMVI Jim Wigginton
@@ -1617,19 +1650,19 @@ EXTERNAL PACKAGES AND SOFTWARE USED
 
     PHP radius class (LGPLv3)
     Andre Liechti
-    http://developer.sysco.ch/php/
+    https://developer.sysco.ch/php/
 
     PHP Syslog class (FREE "AS IS")
     Andre Liechti
-    http://developer.sysco.ch/php/
+    https://developer.sysco.ch/php/
 
     status_bar.php (2010) (FREE "AS IS")
     dealnews.com, Inc.
-    http://brian.moonspot.net/status_bar.php.txt or http://snipplr.com/view/29548/
+    https://snipplr.com/view/29548
 
     TCPDF (LGPLv3)
     Nicola Asuni
-    http://www.tcpdf.org/
+    https://tcpdf.org/
 
     XML Parser Class (LGPLv3)
     Adam A. Flynn - enhanced by SysCo
@@ -1639,7 +1672,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
     Tanase Laurentiu Iulian
     http://xpertmailer.sourceforge.net/
 
-    The source files can be downloaded at http://download.multiotp.net/multiotp.zip
+    The source files can be downloaded at https://download.multiOTP.net/multiotp.zip
 ```
 
  
@@ -1653,8 +1686,8 @@ MULTIOTP COMMAND LINE TOOL
 ==========================
 
 ``` 
-multiOTP 5.6.1.5 (2019-10-23)
-(c) 2010-2019 SysCo systemes de communication sa
+multiOTP 5.8.2.1 (2021-04-08)
+(c) 2010-2021 SysCo systemes de communication sa
 http://www.multiOTP.net   (you can try the [Donate] button ;-)
 
 multiotp will check if the token of a user is correct, based on a specified
@@ -1698,7 +1731,7 @@ Return codes:
 15 INFO: Tokens definition file successfully imported 
 16 INFO: QRcode successfully created 
 17 INFO: UrlLink successfully created 
-18 INFO: SMS code request received 
+18 INFO: Static code request received 
 19 INFO: Requested operation successfully done 
 20 ERROR: User blacklisted 
 21 ERROR: User doesn't exist 
@@ -1733,10 +1766,15 @@ Return codes:
 62 ERROR: SMS provider not supported 
 63 ERROR: This SMS code has expired 
 64 ERROR: Cannot resent an SMS code right now 
+65 ERROR: SMS code request not allowed 
+66 ERROR: Email code request not allowed 
+67 ERROR: No information on where to send Email code 
+68 ERROR: Email code request received, but an error occurred during transmission 
 69 ERROR: Failed to send email 
 70 ERROR: Server authentication error 
 71 ERROR: Server request is not correctly formatted 
 72 ERROR: Server answer is not correctly formatted 
+73 ERROR: Email SMTP server not defined 
 79 ERROR: AD/LDAP connection error 
 80 ERROR: Server cache error 
 81 ERROR: Cache too old for this user, account autolocked 
@@ -1754,7 +1792,7 @@ Return codes:
 
 Usage:
 
- PLEASE NOT THAT BY DEFAULT, A PREFIX PIN IS REQUIRED.
+ PLEASE NOTE THAT BY DEFAULT, A PREFIX PIN IS REQUIRED.
 
  multiotp user [prefix PIN]OTP (check the OTP (with prefix PIN) of the user)
  multiotp -checkpam (to check with pam-script, using PAM_USER and PAM_AUTHTOK)
@@ -1850,7 +1888,8 @@ Usage:
        ldap-network-timeout: LDAP/AD network timeout (in seconds)
                   ldap-port: LDAP/AD port (default is set to 389)
        ldap-server-password: LDAP/AD server password
-           ldap-server-type: [1|2] LDAP/AD server type (1=AD, 2=standard LDAP)
+           ldap-server-type: [1|2|4] LDAP/AD server type
+           ldap-server-type:         (1=AD, 2=standard LDAP, 4=eDirectory)
                    ldap-ssl: [0|1] enable/disable LDAP/AD SSL connection
  ldap-synced-user-attribute: LDAP/AD attribute used as the account name
             ldap-time-limit: LDAP/AD number of sec. to wait for search results
@@ -1920,6 +1959,8 @@ Custom SMS provider only
               sql-log-table: SQL log table, default is multiotp_log
            sql-tokens-table: SQL tokens table, default is multiotp_tokens
             sql-users-table: SQL users table, default is multiotp_users
+ sync-delete-retention-days: days of retention before deleting a no more
+                             existing AD/LDAP user (0=disable only, no delete)
    tel-default-country-code: Default country code for phone number
          text-sms-challenge: Text displayed for the SMS challenge
        text-token-challenge: Text displayed for the challenge
@@ -1977,6 +2018,9 @@ AD/LDAP integration:
  multiotp -ldap-users-list     : print the list of selected the AD/LDAP users
  multiotp -ldap-users-sync     : launch the AD/LDAP synchronization
                                  (will check first if a lock file is present)
+ multiotp -sync-delete-retention-days=days of retention before deleting a no
+                                      more existing AD/LDAP user
+                                      (0=disable only the user, do not delete)
 
 
 Backup/restore commands:
@@ -1989,7 +2033,8 @@ Backup/restore commands:
 Other information commands:
 
  multiotp -phpinfo         : print the current PHP version
- multiotp -showlog         : print the log file
+ multiotp -showlog         : print the log entries
+ multiotp -clearlog        : clear the log entries
  multiotp -tokenslist      : print the list of the tokens
  multiotp -userslist       : print the list of the users
  multiotp -lockeduserslist : print the list of the locked users
@@ -2098,11 +2143,11 @@ multiOTP can be combined with a Raspberry Pi (http://www.raspberrypi.org/) in
 order to have a very low budget strong authentication device. Please look at
 the readme file in order to learn how to set it up in a few steps.
 The distribution is already optimized with an HTTP proxy to speed up the CLI.
-A ready to use binary image can be downloaded at http://download.multiotp.net/
+A ready to use binary image can be downloaded at https://download.multiOTP.net/
 
 multiOTP open source is also available as a ready to use virtual appliance in
 standard OVA, VMware optimized or Hyper-V formats.
-Virtual appliance images can be downloaded at http://download.multiotp.net/
+Virtual appliance images can be downloaded at https://download.multiOTP.net/
 
 multiOTP web service is working fine with any web server supporting PHP.
  - nginx is a light one under Linux and Windows (http://nginx.org/)
@@ -2130,9 +2175,9 @@ Some of other products and services based on multiOTP:
   Open-source One Time Password app for ownCloud (http://owncloud.org)
  UserCredential (https://github.com/cymapgt/UserCredential)
   Open-source authentication PHP library by Cyril Ogana
- multiOTP Pro 501V (https://www.multiOTP.com)
+ multiOTP Pro 501V (https://www.multiotp.com)
   Pro version virtual appliance, with full web GUI, 1 free user licence
- multiOTP Pro 420B (https://www.multiOTP.com)
+ multiOTP Pro 420B (https://www.multiotp.com)
   Pro version tiny hardware device (BeagleBone Black), with full web GUI
  multiOTP Enterprise (http:s//firmware.multiotp.com/enterprise/)
   Enterprise version virtual appliance, with HA master-slave support,
@@ -2148,8 +2193,8 @@ Visit https://forum.multiotp.net/ for additional support
 ``` 
  
 ``` 
-Hash verification for multiotp_5.6.1.5.zip 
-SHA256:9087aab3ac87a8eb31abea435b23108aaa436022e6329011d10a11c2659f8971 
-SHA1:6993c5c93bf39e73b9ae529c43fb6b3156c300ec 
-MD5:cf9e48e8ff30844a220f8c258440e404 
+Hash verification for multiotp_5.8.2.1.zip 
+SHA256:dbfe53a8ab426971c77d3f3be12e49025ede73b69930c3a75dfb34d57c5569f3 
+SHA1:47ac6678656263f577ac7b1e98606633907bcdc2 
+MD5:0c56e463ab880d28b441602a2f0bb73b 
 ``` 
