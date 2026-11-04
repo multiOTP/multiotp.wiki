@@ -3,12 +3,12 @@ multiOTP open source
 multiOTP open source is a GNU LGPL implementation of a strong two-factor authentication PHP class  
 multiOTP open source is OATH certified for HOTP/TOTP
 
-(c) 2010-2025 SysCo systemes de communication sa  
+(c) 2010-2026 SysCo systemes de communication sa  
 https://www.multiotp.net/
 
-Current build: 5.10.0.2 (2025-10-31)
+Current build: 5.10.4.2 (2026-10-31)
 
-Binary download: https://download.multiotp.net/ (including virtual appliance image)
+Binary download: https://download.multiotp.net/ (including virtual appliance image, docker and full release notes)
 
 Docker container available: **docker run -v path/to/multiotp/data:/etc/multiotp -v path/to/freeradius/config:/etc/freeradius -v path/to/multiotp/log:/var/log/multiotp -v path/to/freeradius/log:/var/log/freeradius -p 80:80 -p 443:443 -p 1812:1812/udp -p 1813:1813/udp -d multiotp/multiotp-open-source**
 
@@ -22,7 +22,14 @@ PATH/TO/FREERADIUS/LOG/VOLUME:/var/log/freeradius
 
 The **multiotp/multiotp-open-source** docker is working on Synology devices !  
 
-Binary download of the multiOTP open source Credential Provider for Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022 : https://download.multiotp.net/credential-provider/
+If you want to regularly synchronize AD/LDAP users with multiOTP on a Synology,
+do something like this in the Task Scheduler GUI:
+  docker exec multiotp-open-source /usr/local/bin/multiotp/multiotp.php -ldap-users-sync
+
+It's strongly recommended to read the whole README file.  
+That said, if you're in a hurry: the default RADIUS secret for subnet 0.0.0.0/0 is `myfirstpass`.
+
+Binary download of the multiOTP open source Credential Provider for Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 : https://download.multiotp.net/credential-provider/
 
 [![Donate via PayPal](https://img.shields.io/badge/donate-paypal-87ceeb.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&currency_code=USD&business=paypal@sysco.ch&item_name=Donation%20for%20multiOTP%20project)
 *Please consider supporting this project by making a donation via [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&currency_code=USD&business=paypal@sysco.ch&item_name=Donation%20for%20multiOTP%20project)*
@@ -46,14 +53,23 @@ multiOTP Enterprise, which are commercial editions of ready to use virtual
 appliances including more features like:
  - Full Web GUI interface
  - Automated provisioning of new account (based on Active Directory)
+ - Free virtual appliance (VMware/OVA, Proxmox, Hyper-V)
+ - Free lifetime one user licence (to make tests without limits)
  - High Availability master-slave support (Enterprise Edition)
+ - Push token using free multiOTP token App (Enterprise Edition)
  - Web API support (Enterprise Edition)
- - free virtual appliances available, including a free lifetime one user licence
- - online demo of the full Web GUI interface
  - ...
+Online demo of multiOTP Enterprise: https://demo.multiotp.com (admin / livedemo)
 
 
 The multiOTP class supports currently the following algorithms and RFC's:
+- OATH/HOTP or OATH/TOTP, base32/hex/raw seed, QRcode provisioning
+  (multiOTP token App, FreeOTP, Google Authenticator, ...)
+- Yubico OTP (http://yubico.com/yubikey)
+- mOTP (http://motp.sourceforge.net)
+- SMS tokens (using Afilnet, aspsms, Clickatell, eCall, IntelliSMS, Nexmo, NowSMS,
+  SMSEagle, SMSGateway, Spryng, Swisscom, Telnyx, any custom provider, your own script)
+- TAN (emergency scratch passwords)
 - RFC1994 CHAP (Challenge Handshake Authentication Protocol)
 - RFC2433 MS-CHAP (Microsoft PPP CHAP Extensions)
 - RFC2487 SMTP Service Extension for Secure SMTP over TLS
@@ -63,13 +79,6 @@ The multiOTP class supports currently the following algorithms and RFC's:
 - RFC5424 Syslog Protocol (client)
 - RFC6030 PSKC (Additional Portable Symmetric Key Container Algorithm Profiles)
 - RFC6238 OATH/TOTP (TOTP: Time-Based One-Time Password Algorithm)
-- Yubico OTP (http://yubico.com/yubikey)
-- mOTP (http://motp.sourceforge.net)
-- OATH/HOTP or OATH/TOTP, base32/hex/raw seed, QRcode provisioning
-  (FreeOTP, Google Authenticator, ...)
-- SMS tokens (using Afilnet, aspsms, Clickatell, eCall, IntelliSMS, Nexmo, NowSMS,
-  SMSEagle, Swisscom LA REST, Telnyx, any custom provider, your own script)
-- TAN (emergency scratch passwords)
 
 This package was initially published here : http://syscoal.users.phpclasses.org/package/6373.html
 For more PHP classes, have a look on [PHPclasses.org](http://syscoal.users.phpclasses.org/browse/), where a lot of authors are sharing their classes for free.
@@ -77,7 +86,6 @@ For more PHP classes, have a look on [PHPclasses.org](http://syscoal.users.phpcl
 TABLE OF CONTENTS
 =================
  * Donations and sponsoring
- * Wishlist for future releases
  * How can I upgrade from a previous version ?
  * What's new in the releases
  * Change Log of released version
@@ -86,24 +94,28 @@ TABLE OF CONTENTS
  * How can I create myself the different versions ?
  * When and how can I use this package ?
  * What is the prefix PIN option ?
- * How the lockout of an account is working ?
+ * How does account lockout work ?
  * How to self-unlock an account ?
  * How to debug ?
  * How to install the multiOTP web service under Windows ?
  * How to install the multiOTP radius server under Windows ?
  * Configuring multiOTP with TekRADIUS or TekRADIUS LT under Windows
+ * Email configuration
  * How to install the multiOTP web service under Linux ?
  * Configuring multiOTP with FreeRADIUS 2.x under Linux
  * Configuring multiOTP with FreeRADIUS 3.x under Linux
  * How to configure multiOTP to synchronized the users from an Active Directory ?
  * How to configure multiOTP to synchronized the users from a standard LDAP ?
  * How to configure multiOTP to use the client/server feature ?
- * How to build a Raspberry Pi strong authentication server ?
  * How to install a local only strong authentication on a Windows machine ?
  * How to install a centralized 2FA server for Windows desktops or RDP login ?
  * Adding 2FA with multiOTP to the Remote Desktop Web Access (RDWeb) on Windows
+ * Free multiOTP Credential Provider
+ * Free multiOTP token app
+ * Self-registration of hardware tokens
  * Same Windows generic account with multiple two-factor authentication accounts
  * Using multiOTP on Linux for SSH login
+ * How to build a Raspberry Pi strong authentication server ?
  * LDAP filter customization
  * OpenSSL options for LDAPS
  * Compatible clients applications and devices
@@ -148,24 +160,81 @@ subfolders from windows to your current multiOTP folder
 
 
 WHAT'S NEW IN THIS 5.10.x RELEASE
+- New 2FA opt-in option, to migrate smoothly from Without2FA accounts to 2FA
 - New Proxmox, OVA and Hyper-V appliances available (version 013, based on Debian 13)
+- Free (and open source) multiOTP token App companion, proposed by default in the provisioning template
 - Push support with the multiOTP token App, available for free with Enterprise subscription
 
 
 CHANGE LOG OF RELEASED VERSIONS
 ===============================
 ```
+2026-10-31 5.10.4.2 FIX: New virtual appliance 013-07 (kernel 6.12.113) with PHP2Shell and CVE-2026-98432 fixes
+                    FIX: Updated embedded Windows PHP edition to version 8.5.12 x64
+                    FIX: Fixed DecodeCipherValue() method randomly failing with multibyte values
+                    ENH: Updated embedded Windows nginx edition to version 1.31.8
+                    ENH: Moved valid token algorithms into an array with extended information
+                    ENH: Added bigint support for MariaDB/MySQL backend
+                    ENH: Rewrote Convert2Unicode() method using native conversion
+                    ENH: Rewrote NtPasswordHash() and NtPasswordHashHash() methods
+                    ENH: Enhanced DeleteToken() method to return an array result
+                    ENH: Enhanced CheckToken() method to return additional debug info
+                    ENH: Enhanced API for VueJS 
+                    ENH: Enhanced AD/LDAP groups support
+2026-10-28 5.10.3.0 ENH: New virtual appliance 013 for Proxmox and OVA
+2026-04-04 5.10.2.3 ENH: Import of "Yubico CSV" use now public ID as serial number, as for traditional format
+2026-04-03 5.10.2.2 FIX: Hardware token import was not always working correctly for 013 appliances
+                    FIX: PHP 8.x incompatibility issue in SMTP library (Thanks to @dexkuz)
+                    ENH: PHP 8.x deprecated code cleaned
+                    ENH: Yubikey import now also accept "Yubico CSV" format
+                    ENH: New 2FA opt-in option, to migrate smoothly from Without2FA accounts to 2FA
+                    ENH: Better rights handling in the Docker version
+                    ENH: Embedded Windows PHP edition updated to version 8.5.4 x64
+                    ENH: Embedded Windows nginx edition updated to version 1.29.7
+                    ENH: Documentation enhancement
+2026-03-23 5.10.2.1 FIX: Changing notification options (SMTP server and SysLog options) was not always possible
+                    FIX: SMSEagle v2 implementation was not always able to send to international countries
+                    FIX: websocketCore.php was missing in the sources
+                    ENH: Template updated to propose the free "multiOTP token app" by default for Android and iOS
+                    ENH: Embedded Windows PHP edition updated to version 8.4.16 x64
+                    ENH: Embedded Windows nginx edition updated to version 1.29.6
+                    ENH: Updated environment detection, like docker detection
+                    ENH: Updated Linux helper, for the future new web interface
+                    ENH: For Windows, WMIC dependencies has been removed and replaced by Powershell commands
+2026-01-23 5.10.1.5 ENH: For Docker installation, configuration files are copied automatically in the external volumes if missing
+2026-01-05 5.10.1.2 FIX: Locked and delayed status handled before push status
+2025-12-23 5.10.1.1 ENH: New SendEmail implementation with internal smtp stack (using smtp parameters)
+                    ENH: Better Docker integration
+2025-12-18 5.10.0.7 FIX: PostgreSQL fix for the fields in the log table
+                    FIX: Warning issue when using the docker version (old temp folder removed)
+                    ENH: New options: "don't auto disable" and "don't auto enable" LDAP accounts
+                    ENH: New SMS library integration and new SMSEagle v2 API support
+                    ENH: New API functions for the forthcoming VueJS 3.x interface (Q1 2026)
+                    ENH: New QRcode enrollment for mOTP, compatible with the free multiOTP token App
+                    ENH: Updated log functions to enhance the log information in the next releases
+                    ENH: Cleaned logs for unnecessary information
+                    ENH: New download page for the multiOTP family
+                    ENH: New multiOTP token App
+                    ENH: Additional constants in the library
+2025-11-04 5.10.0.4 ENH: Option to disable automatic activation/deactivation of user during LDAP synchronisation
+2025-11-04 5.10.0.3 FIX: MultiotpXmlParser class adapted to be 100% compatible with the legacy version
+                    ENH: Embedded Windows PHP edition updated to version 8.4.14
+                    ENH: The default radius secret is now set to myfirstpass for every device (0.0.0.0/0)
+2025-10-31 5.10.0.2 FIX: /boot/newvm.sh INIT no more called by RUN in the Dockerfile
+                    ENH: Updated Docker format
 2025-10-31 5.10.0.1 FIX: Warning was displayed in some cases when using GetSysLogServer() method
                     FIX: Notice was displayed in some cases when using the sms library (MultiotpSms)
                     FIX: Implementation check URI no more enabled by default in Windows source
                     FIX: Syslog server handling was sometimes generating warnings
                     FIX: Better initialization of the config_data array for FreeBSD
+                    ENH: New rewritten MultiotpXmlParser class
                     ENH: New Proxmox, OVA and Hyper-V appliances available (version 013, based on Debian 13)
                     ENH: Initial Push support with the multiOTP token App, needs multiOTP-gateway-service
                     ENH: multiOTP Credential Provider enhanced support
                     ENH: URI only reacting on / to avoid intensive hits
                     ENH: Embedded Windows PHP edition updated to version 8.4.13
                     ENH: Embedded Windows nginx edition updated to version 1.29.2
+2025-10-16 5.9.9.3 ENH: Debian Trixie 13 support
 2025-01-20 5.9.9.1 FIX: Windows backup temp folder is now the default system temp folder
                    FIX: Adding -sync-delete-retention-days parameter doesn't return missing parameters error
                    FIX: Case sensitive issue has been fixed with MSCHAPv2 authentication (thanks Alexey)
@@ -205,6 +274,7 @@ CHANGE LOG OF RELEASED VERSIONS
                    ENH: Documentation enhanced with instructions for RDWeb on Windows
                    ENH: Upgrade of some internal tools
 2023-10-12 5.9.6.9 ENH: Better internal configuration organization
+2023-10-11 5.9.6.8 ENH: Debian Bookworm 12 support
 2023-09-22 5.9.6.7 ENH: Documentation updated for "Configuring multiOTP with FreeRADIUS 3.x under Linux"
                    ENH: Without2FA tokens cannot be used for multi_account connection
                    ENH: Added documentation for Linux SSH login with multiOTP using PAM
@@ -305,6 +375,7 @@ CHANGE LOG OF RELEASED VERSIONS
                    ENH: Base32 encoder/decoder new implementation
                    ENH: During WriteConfigData, loop on the current values, and check with the old values
                    ENH: Enhanced internal tests
+                   ENH: Debian Buster 10 support
 2019-09-02 5.5.0.3 ENH: Give an info if time based token is probably out of sync (in a window 10 time bigger)
                         (for example for hardware tokens not used for a long time)
                    ENH: Modifications for Debian 10.x (buster) binary images support (64 bits)
@@ -317,6 +388,7 @@ CHANGE LOG OF RELEASED VERSIONS
 2019-01-25 5.4.1.6 FIX: If any, clean specific NTP DHCP option at every reboot
 2019-01-18 5.4.1.4 ENH: Modifications for Debian 9.x (stretch) binary images support
 2019-01-07 5.4.1.1 ENH: Raspberry Pi 3B+ support
+                   ENH: Debian Strech 9 support
 2018-11-13 5.4.0.2 ENH: Import of PSKC definition files with binary decoding key file
                    ENH: Added Swisscom LA REST, Afilnet, Clickatell2, eCall, Nexmo, NowSMS, SMSEagle and custom SMS provider support
 2018-09-14 5.4.0.1 FIX: Values of SetUserCacheLevel(), GetUserCacheLevel(), SetUserCacheLifetime()
@@ -344,7 +416,7 @@ CHANGE LOG OF RELEASED VERSIONS
                    ENH: Enhanced AD/LDAP support for huge Microsoft Active Directory
                    ENH: "Base DN" and "Users DN" are now two different parameters ("Users DN" optional)
 2018-03-20 5.1.1.2 FIX: typo in the source code of the command line option for ldap-pwd and prefix-pin
-                   ENH: Dockerfile available
+                   ENH: Initial public Dockerfile release
 2018-03-05 5.1.0.8 FIX: Enigma Virtual Box updated to version 8.10 (to create the special all-in-one-file)
 2018-02-27 5.1.0.7 FIX: [Receive an OTP by SMS] link is now fixed for Windows 10
 2018-02-26 5.1.0.6 ENH: Credential Provider registry entries are now always used when calling multiOTP.exe
@@ -554,7 +626,7 @@ CHANGE LOG OF RELEASED VERSIONS
                    Basic web interface
                    Self-registration of hardware tokens is now possible
                     PAP mode: if self-registration is enabled, a user can register a non-attributed token by typing
-                    [serial number][OTP] instead of [OTP]. If user has a prefix PIN, type [serial number][PIN][OTP])
+                    [serial number][OTP] instead of [OTP]. If user has a prefix PIN, type [serial number][PIN][OTP]
                     PAP/CHAP mode: if self-registration is enabled, a user can register a non-attributed token by typing
                     [username:serialnumber] as the username and the [OTP] in the password field.
                     If user has a prefix PIN, [PIN][OTP] must be typed in the password field
@@ -847,7 +919,7 @@ in the radius server and provide the IP address(es) of the device(s)
 If you want to have strong authentication on Windows logon, have a look at the
 open source project multiOTPCredentialProvider which is based on MultiotpCPV2RDP
 from arcadejust and MultiOneTimePassword Credential Provider from Last Squirrel IT.
-It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022 in 64 bits.  
+It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 in 64 bits.  
 The Credential Provider does not need any RADIUS connection! It uses instead a
 local version of multiOTP which can be configured as a client of a
 centralized server (with caching support).
@@ -907,6 +979,24 @@ Provisioning will be done simply by flashing a QRcode.
     - YubiKey Nano
     - YubiKey Neo
     - YubiKey Neo-N
+    
+The YubiKey CSV import is based on the .CSV created by :
+- the legacy Yubikey Personalization Tools (Yubikey traditional format log file)
+  which is the following lines in a file called for example **yubico_log.csv**:
+
+  ```
+  LOGGING START,01.01.2015 04:03
+  Yubico OTP,01.01.2015 04:03,1,vvccccdtvkiu,40e661b3ce2b,7b01896b5ef79d8092fd04556b4f4403,,,0,0,0,0,0,0,0,0,0,0
+  Yubico OTP,01.01.2015 04:03,2,vvgdctvftcrt,f23f0218e3bb,64d66d0d758090bc6ef159866e63fea6,,,0,0,0,0,0,0,0,0,0,0
+  ```
+
+- the Yubico Authenticator (YubiKey Yubico format)
+  which is the following lines in a file called for example **yubico_token.csv**:
+
+  ```
+  2604031,vvccccdtvkiu,40e661b3ce2b,7b01896b5ef79d8092fd04556b4f4403,,2026-04-03T05:10:02,
+  2604032,vvgdctvftcrt,f23f0218e3bb,64d66d0d758090bc6ef159866e63fea6,,2026-04-03T05:10:02,
+  ```
 
 If you want to use software tokens with Apps like Google Authenticator, you can
 create a QRcode provisioning in two EASY steps with the command line tool:
@@ -944,8 +1034,8 @@ To create a user quickly with a requested prefix PIN:
 multiotp -fastcreatewithpin my_user
 
 
-HOW THE LOCKOUT OF AN ACCOUNT IS WORKING ?
-==========================================
+HOW DOES ACCOUNT LOCKOUT WORK ?
+===============================
 To prevent brute-force attack, an account is temporary locked for 300 seconds
 after 3 unsuccessful trials.  
 After 6 unsuccessful trials, the account is definitely locked.  
@@ -1023,6 +1113,18 @@ b) Set multiOTP to send back to TekRADIUS the clear (non encrypted) authenticati
 
 c) Set multiOTP to send back to TekRADIUS the group of the authenticated user:
    multiotp -config group-attribute="ietf|11"
+
+
+EMAIL CONFIGURATION
+=========================================================
+If you want to be able to send OTP by email, you will have to activate it:
+multiotp -config email-code-allowed=1
+
+Installing the multiOTP radius service is VERY easy too. Simply run the
+radius_install script. The etc/raddb/modules/multiotp file will be created,
+firewall rules will be adapted and the service will be installed and started.
+The service is called multiOTPradius and the secret is multiotpsecret for any
+client including 127.0.0.1.
 
 
 HOW TO INSTALL THE MULTIOTP WEB SERVICE UNDER LINUX ?
@@ -1388,19 +1490,31 @@ HOW TO CONFIGURE MULTIOTP TO SYNCHRONIZED THE USERS FROM AN ACTIVE DIRECTORY ?
 12) Set the password of the user used to search in the Active Directory:  
     multiotp -config ldap-server-password="password_of_my_ldap_user"
    
-13) In which groups users must be in the Active Directory in order to be added:  
+13) Set in which groups users must be in the Active Directory in order to be added:  
     multiotp -config ldap-in-group="VPNuser,dialin"
    
-14) Set the network timeout  
+14) If needed, set in which groups users must be in the Active Directory
+    in order to be whitelisted with a special without2fa token:
+    multiotp -config ldap-without2fa-in-group="Without2FA"
+   
+15) If you prefer a 2FA opt-in approach (priority to 2FA membership)
+    instead of the standard 2FA opt-out approach (priority to Without2FA membership):
+    multiotp -config ldap-2fa-opt-in=1
+   
+16) Set the network timeout  
     multiotp -config ldap-network-timeout=10
    
-15) Set the transaction time limit  
+17) Set the transaction time limit  
     multiotp -config ldap-time-limit=30
-
-16) Activate the AD/LDAP support (0|1):  
+   
+18) (EXPERT ONLY) If needed, you can change the LDAP filter.
+    By default, the LDAP filter for Active Directory is :
+      "(&(objectClass=user)(samaccounttype=805306368)(objectCategory=person)({cn_identifier}={username}))
+   
+19) Activate the AD/LDAP support (0|1):  
     multiotp -config ldap-activated=1
    
-17) Let's go for an AD/LDAP users synchronisation !
+20) Let's go for an AD/LDAP users synchronisation !
     (users removed or deactivated in the AD/LDAP are deactivated in multiOTP)
     multiotp -debug -display-log -ldap-users-sync
     
@@ -1448,25 +1562,33 @@ HOW TO CONFIGURE MULTIOTP TO SYNCHRONIZED THE USERS FROM A STANDARD LDAP ?
 12) Set the password of the user used to search in the LDAP directory:
     multiotp -config ldap-server-password="password_of_my_ldap_user"
    
-13) In which groups users must be in LDAP directory in order to be added:
+13) Set in which groups users must be in the LDAP directory in order to be added:  
     multiotp -config ldap-in-group="VPNuser,dialin"
    
-14) Set the network timeout
+14) If needed, set in which groups users must be in the LDAP directory
+    in order to be whitelisted with a special without2fa token:
+    multiotp -config ldap-without2fa-in-group="Without2FA"
+   
+15) If you prefer a 2FA opt-in approach (priority to 2FA membership)
+    instead of the standard 2FA opt-out approach (priority to Without2FA membership):
+    multiotp -config ldap-2fa-opt-in=1
+   
+16) Set the network timeout
     multiotp -config ldap-network-timeout=10
    
-15) Set the transaction time limit
+17) Set the transaction time limit
     multiotp -config ldap-time-limit=30
 
-16) (EXPERT ONLY) If needed, you can change the LDAP filter.
+18) (EXPERT ONLY) If needed, you can change the LDAP filter.
     By default, the LDAP filter for standard LDAP is :
       "(&(|(objectClass=posixAccount)(objectClass=user))({cn_identifier}={username}))"
     You can use the following placeholders: {cn_identifier}, {username}, and {groups_filtering}
     multiotp -config ldap-filter="(&(|(objectClass=posixAccount)(objectClass=user))({cn_identifier}={username}))"
 
-17) Activate the AD/LDAP support (0|1):
+19) Activate the AD/LDAP support (0|1):
     multiotp -config ldap-activated=1
    
-18) Let's go for an AD/LDAP users synchronisation !
+20) Let's go for an AD/LDAP users synchronisation !
     (users removed or deactivated in the AD/LDAP are deactivated in multiOTP)
     multiotp -debug -display-log -ldap-users-sync
 
@@ -1518,7 +1640,7 @@ B) On the client(s)
 HOW TO INSTALL A LOCAL ONLY STRONG AUTHENTICATION ON A WINDOWS MACHINE ?
 ========================================================================
 1) Install multiOTPCredentialProvider, which contains also multiOTP inside.
-   It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022 in 64 bits.
+   It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 in 64 bits.
    (https://download.multiotp.net/credential-provider/)
 2) During the installation, specify the folder on the client where the
    multiotp.exe file and folders must be installed and configured.
@@ -1534,7 +1656,7 @@ HOW TO INSTALL A CENTRALIZED 2FA SERVER FOR WINDOWS DESKTOPS OR RDP LOGIN ?
 ===========================================================================
 1) Install a client/server multiOTP environment like explained above.
 2) On each client, install multiOTPCredentialProvider .
-   It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022 in 64 bits.
+   It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 in 64 bits.
    (https://download.multiotp.net/credential-provider/)
 3) During the installation, specify the folder on the client where the
    multiotp.exe file and folders must be installed and configured.
@@ -1702,6 +1824,33 @@ folder C:\Windows\Web\RDWeb\
 9) Be sure to restart IIS on your Windows RDWeb server
 
 
+FREE MULTIOTP CREDENTIAL PROVIDER
+=================================
+multiOTP Credential Provider is a compatible open source Credential Provider
+for Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 in 64 bits, with caching
+support option (for offline connection), RDP only 2FA, and some other options.
+To download it: https://github.com/multiOTP/multiOTPCredentialProvider
+
+
+FREE MULTIOTP TOKEN APP
+=======================
+multiOTP token is a free and open source application for Android and iOS, with
+TOTP and MOTP token support, QRcode provisioning and import/export option.
+Push support with Enterprise subscription is also available.
+The app is available on both Google Play and Apple Store, and the source code
+is available on https://github.com/multiOTP/multiOTP-token
+
+
+SELF-REGISTRATION OF HARDWARE TOKENS
+====================================
+PAP mode: a user can register a non-attributed token by typing
+[serial number][OTP] instead of [OTP].
+If user has a prefix PIN, type [serial number][PIN][OTP]
+PAP/CHAP mode: a user can register a non-attributed token by typing
+[username:serialnumber] as the username and the [OTP] in the password field.
+If user has a prefix PIN, [PIN][OTP] must be typed in the password field.
+
+
 SAME WINDOWS GENERIC ACCOUNT WITH MULTIPLE TWO-FACTOR AUTHENTICATION ACCOUNTS 
 =============================================================================
 If you have to share the same generic Windows account, but you still need
@@ -1756,7 +1905,7 @@ USING MULTIOTP ON LINUX FOR SSH LOGIN
    /etc/init.d/sshd start
 ```
 
-5) You are now ready to test your login SSH with an software OTP :-)
+5) You are now ready to test your login SSH with a software OTP :-)
 
 
 HOW TO BUILD A RASPBERRY PI STRONG AUTHENTICATION SERVER ?
@@ -1825,7 +1974,7 @@ HOW TO BUILD A RASPBERRY PI STRONG AUTHENTICATION SERVER ?
     strong two factors authentication server!  
     Surf on http(s)://192.168.1.44 to use the basic interface (admin / 1234)
 
-17) The default radius secret is set to myfirstpass for the subnet 192.168.0.0/16.  
+17) The default radius secret is set to myfirstpass for the subnet 0.0.0.0/0.
     To adapt the freeradius configuration, edit the file /etc/freeradius/clients.conf.
 
 
@@ -1846,7 +1995,7 @@ COMPATIBLE CLIENTS APPLICATIONS AND DEVICES
 ===========================================
 Open source project multiOTPCredentialProvider which is based on MultiotpCPV2RDP
 from arcadejust and MultiOneTimePassword Credential Provider from Last Squirrel IT.
-It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022 in 64 bits.  
+It works with Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025 in 64 bits.  
 The Credential Provider is using directly a local version of multiOTP which
 can be configured as a client of a centralized multiOTP server (with caching support)
 (https://github.com/multiOTP/multiOTPCredentialProvider)
@@ -1879,7 +2028,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
     https://www.myersdaily.org/joseph/javascript/md5-text.html
 
     multiOTP Credential Provider
-    Credential Provider (64 bits) supporting Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022
+    Credential Provider (64 bits) supporting Windows 7/8/8.1/10/11/2012(R2)/2016/2019/2022/2025
     SysCo / ArcadeJust / LastSquirrelIT 
     https://github.com/multiOTP/multiOTPCredentialProvider
 
@@ -1930,7 +2079,7 @@ EXTERNAL PACKAGES AND SOFTWARE USED
     Tanase Laurentiu Iulian
     http://xpertmailer.sourceforge.net/
 
-    The source files can be downloaded at https://download.multiOTP.net/multiotp.zip
+    The source files can be downloaded at https://download.multiOTP.net/
 ```
 
  
@@ -1944,8 +2093,8 @@ MULTIOTP COMMAND LINE TOOL
 ==========================
 
 ``` 
-multiOTP 5.10.0.2 (2025-10-31)
-(c) 2010-2025 SysCo systemes de communication sa
+multiOTP 5.10.4.2 (2026-10-31)
+(c) 2010-2026 SysCo systemes de communication sa
 http://www.multiOTP.net   (you can try the [Donate] button ;-)
 
 multiotp will check if the token of a user is correct, based on a specified
@@ -2145,6 +2294,7 @@ Usage:
                              (for example 'Filter-Id' for FreeRADIUS)
         ignore-no-prefix-cp: [0|1] Disable 'no prefix' for Credential Provider
                      issuer: default name of the issuer of the (soft) token
+            ldap-2fa-opt-in: [0|1] disable/enable LDAP/AD 2FA opt-in (default 0)
         ldap-account-suffix: LDAP/AD account suffix
              ldap-activated: [0|1] enable/disable LDAP/AD support
                ldap-base-dn: LDAP/AD base
@@ -2479,8 +2629,8 @@ Visit https://forum.multiotp.net/ for additional support
 ``` 
  
 ``` 
-Hash verification for multiotp_5.10.0.2.zip 
-SHA256:501c92457ae7543443406d06992363062a9cc20ac9518f88f98221068c109e53 
-SHA1:2cbefa0eb62c14c93d805a29b034285d408c45e6 
-MD5:7b14ec515b529f11e86f0c957f7a3937 
-```
+Hash verification for multiotp_5.10.4.2.zip 
+SHA256:82ce5f86b719ef521d8d1410fbef26ef330689be604cb894233229354f29046b 
+SHA1:b11c5b99cb5cd61474c12c7ddf106d72e5184ccf 
+MD5:152543f59ffb373ca2e651a30da1fa6f 
+``` 
